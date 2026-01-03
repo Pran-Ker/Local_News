@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local News Search - Stay Informed About Your Community</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="url(#gradient)" stroke="white" stroke-width="2"/>
+                        <path d="M20 12L22 18H28L23 22L25 28L20 24L15 28L17 22L12 18H18L20 12Z" fill="white"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Local News</h1>
+                    <p>Your Community, Your Stories</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <h2 class="search-title">Discover News in Your Area</h2>
+                <p class="search-subtitle">Search for the latest news from any location around the world</p>
+
+                <div class="search-form">
+                    <div class="input-group location-input-group">
+                        <div class="input-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 2C6.13 2 3 5.13 3 9c0 5.25 7 11 7 11s7-5.75 7-11c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S8.62 6.5 10 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="locationInput"
+                            placeholder="Enter a city, state, or country..."
+                            autocomplete="off"
+                        >
+                        <div id="locationSuggestions" class="suggestions-dropdown"></div>
+                    </div>
+
+                    <div class="input-group keyword-input-group">
+                        <div class="input-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.5 3C5.46 3 3 5.46 3 8.5S5.46 14 8.5 14c1.11 0 2.13-.34 2.99-.91l4.21 4.21 1.41-1.41-4.21-4.21c.57-.86.91-1.88.91-2.99C14 5.46 11.54 3 8.5 3zm0 2C10.43 5 12 6.57 12 8.5S10.43 12 8.5 12 5 10.43 5 8.5 6.57 5 8.5 5z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="keywordInput"
+                            placeholder="Keywords (optional)..."
+                        >
+                    </div>
+
+                    <button id="searchBtn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.5 3C5.46 3 3 5.46 3 8.5S5.46 14 8.5 14c1.11 0 2.13-.34 2.99-.91l4.21 4.21 1.41-1.41-4.21-4.21c.57-.86.91-1.88.91-2.99C14 5.46 11.54 3 8.5 3zm0 2C10.43 5 12 6.57 12 8.5S10.43 12 8.5 12 5 10.43 5 8.5 6.57 5 8.5 5z" fill="currentColor"/>
+                        </svg>
+                        <span>Search News</span>
+                    </button>
+                </div>
+
+                <div id="selectedLocation" class="selected-location"></div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Fetching the latest news...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state" style="display: none;">
+            <div class="error-icon">⚠️</div>
+            <h3 id="errorTitle">Something went wrong</h3>
+            <p id="errorMessage">Please try again</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <div class="results-header">
+                <h2 id="resultsTitle">News Results</h2>
+                <p id="resultsCount" class="results-count"></p>
+            </div>
+            <div id="newsGrid" class="news-grid"></div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Powered by <a href="https://newsapi.org" target="_blank">NewsAPI</a> &amp; OpenStreetMap</p>
+        <p class="footer-note">Stay informed about what matters in your community</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
